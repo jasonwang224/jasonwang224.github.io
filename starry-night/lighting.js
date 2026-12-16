@@ -1,3 +1,4 @@
+import {gallery} from './unpack.js';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -38,7 +39,7 @@ function softenWall(m) {
   m.customProgramCacheKey=()=> 'atelier-soft-contact-1';
 }
 export async function loadRoom() {
-  const gltf=await new GLTFLoader().loadAsync(new URL('./assets/room/gallery.gltf',import.meta.url).href);
+  const gltf=await gallery(new GLTFLoader(),new URL('./assets/room/gallery.gltf',import.meta.url).href);
   const root=gltf.scene;root.name='Atelier | Architecture';const maps=new Set();
   root.traverse(o=>{
     if(!o.isMesh)return;

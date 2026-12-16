@@ -1,6 +1,7 @@
+import {strokes} from '../unpack.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
-import { makeGallery, makeSoftboxEnvironment } from './gallery-scene.js';
+import { makeGallery, makeSoftboxEnvironment } from './gallery-scene.js?v=2';
 const $=id=>document.getElementById(id),stage=$('stage'),canvas=$('canvas');
 const mobile=matchMedia('(max-width:760px)').matches,reducedMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const state={ready:false,sweep:false,sweepAngle:135,clay:false,building:false,stride:mobile?2:1,passes:4,mode:'gallery',view:'gallery',framePending:false,lastFrame:0,tween:null};
@@ -69,18 +70,7 @@ function initialize(){
  canvas.addEventListener('dblclick',()=>setMode('artwork'));canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();state.ready=false;reportError(new Error('WebGL context lost'));status('The graphics connection was interrupted','Reload, then choose Balanced or Lightweight surface detail.');});canvas.addEventListener('webglcontextrestored',()=>location.reload());
 }
 async function fetchOK(url){const r=await fetch(url);if(!r.ok)throw new Error(`${url}: HTTP ${r.status}`);return r;}
-async function fetchBinary(url){
- const buffer=await(await fetchOK(url)).arrayBuffer();
- if(url.endsWith('.gz')){
-  const signature=new Uint8Array(buffer,0,Math.min(2,buffer.byteLength));
-  // Some hosts set Content-Encoding and the browser has already decompressed it.
-  if(signature[0]===0x1f&&signature[1]===0x8b){
-   if(typeof DecompressionStream==='undefined')throw new Error('This browser needs gzip decompression support to load the model.');
-   return new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-  }
- }
- return buffer;
-}
+
 const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
 function samples(n,step){const a=[];for(let v=0;v<n-1;v+=step)a.push(v);a.push(n-1);return a;}
 const colorLUT=Array.from({length:256},(_,i)=>{const c=i/255;return Math.round((c<=.04045?c/12.92:((c+.055)/1.055)**2.4)*65535);});
@@ -121,9 +111,9 @@ function addCanvas(texture){
  const wood=new THREE.MeshStandardMaterial({color:0x977650,roughness:.73});const w=model.width-.025,h=model.height-.025;for(const [bw,bh,x,y]of[[w,.035,0,h/2-.0175],[w,.035,0,-h/2+.0175],[.035,h-.07,-w/2+.0175,0],[.035,h-.07,w/2-.0175,0]]){const bar=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,.018),wood);bar.layers.set(1);bar.position.set(x,y,-.033);bar.castShadow=true;bar.receiveShadow=true;scene.add(bar);}
 }
 async function load(){
- initialize();const galleryTexturesReady=galleryRoom.userData.texturesReadyPromise;galleryTexturesReady.catch(()=>{});status('Preparing the gallery','Loading the layered paint model',5);model=await(await fetchOK('./assets/layers/manifest.json')).json();if(!Array.isArray(model.layers)||model.layers.length!==4)throw new Error('Four brushstroke layers are required');
+ initialize();const galleryTexturesReady=galleryRoom.userData.texturesReadyPromise;galleryTexturesReady.catch(()=>{});status('Preparing the gallery','Loading the layered paint model',5);model=await(await fetchOK('./assets/layers/manifest.json?pack=1')).json();if(!Array.isArray(model.layers)||model.layers.length!==4)throw new Error('Four brushstroke layers are required');
  let loaded=0;const texturePromise=new THREE.TextureLoader().loadAsync('./assets/layers/source-ground.jpg');const detailTexturePromise=new THREE.TextureLoader().loadAsync('./assets/layers/source-detail.jpg');const oilTexturesPromise=Promise.all(['oil-height.png','oil-roughness.png','oil-coat.png'].map(name=>new THREE.TextureLoader().loadAsync(`./assets/finish/${name}`)));
- layerData=await Promise.all(model.layers.map(async meta=>{const [p,c]=await Promise.all([fetchBinary(`./assets/layers/${meta.positions}`),fetchBinary(`./assets/layers/${meta.colors}`)]);const layer={meta,positions:new Uint16Array(p),colors:new Uint8Array(c),colorsPerVertex:model.colorsPer==='vertex'};if(layer.positions.length!==meta.count*meta.rows*meta.columns*3||layer.colors.length!==(layer.colorsPerVertex?meta.count*meta.rows*meta.columns*3:meta.count*3))throw new Error(`Invalid brushstroke data in pass ${meta.id}`);loaded++;status('Loading separate paint layers',`${loaded} of 4 passes received`,5+loaded/4*35);return layer;}));
+ layerData=await Promise.all(model.layers.map(async meta=>{const [p,c]=await Promise.all([strokes(`./assets/layers/${meta.positions}`,meta,true),strokes(`./assets/layers/${meta.colors}`,meta,false)]);const layer={meta,positions:new Uint16Array(p),colors:new Uint8Array(c),colorsPerVertex:model.colorsPer==='vertex'};if(layer.positions.length!==meta.count*meta.rows*meta.columns*3||layer.colors.length!==(layer.colorsPerVertex?meta.count*meta.rows*meta.columns*3:meta.count*3))throw new Error(`Invalid brushstroke data in pass ${meta.id}`);loaded++;status('Loading separate paint layers',`${loaded} of 4 passes received`,5+loaded/4*35);return layer;}));
  const [oilHeight,oilRoughness,oilCoat]=await oilTexturesPromise;for(const texture of [oilHeight,oilRoughness,oilCoat]){texture.channel=2;texture.colorSpace=THREE.NoColorSpace;texture.anisotropy=16;}paintMaterial.bumpMap=oilHeight;paintMaterial.roughnessMap=oilRoughness;paintMaterial.clearcoatMap=oilCoat;
  const detailTexture=await detailTexturePromise;detailTexture.colorSpace=THREE.SRGBColorSpace;detailTexture.channel=1;detailTexture.anisotropy=16;paintMaterial.map=detailTexture;paintMaterial.needsUpdate=true;const texture=await texturePromise;texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=16;await galleryTexturesReady;invalidate();addCanvas(texture);
  $('actualRelief').textContent=(model.maxHeight*1000).toFixed(2)+' mm';$('pointCount').textContent=`${(model.totalVertices/1e6).toFixed(2)} million points`;$('strokeCount').textContent=Number(model.totalStrokes).toLocaleString();$('dimensions').textContent=`${(model.width*100).toFixed(0)} × ${(model.height*100).toFixed(1)} cm`;setMode('gallery',false);await buildSurface(state.stride);

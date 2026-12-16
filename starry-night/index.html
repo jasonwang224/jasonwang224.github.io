@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#071619">
-<title>The Starry Night · Vincent van Gogh, 1889</title>
-<meta name="description" content="See The Starry Night take shape in a 96-second film with an original score. Compare two interactive 3D interpretations and move the light across the painted swirls.">
-<meta property="og:title" content="The Starry Night · An interactive gallery">
-<meta property="og:description" content="Compare two interpretations of Van Gogh’s brushwork and watch the sky come together stroke by stroke.">
+<title>The Starry Night · Astra 6.2 vs. Astra 6.3</title>
+<meta name="description" content="Compare The Starry Night in Astra 6.2 and Astra 6.3. Move the light over the oil paint or switch between two films at the same moment.">
+<meta property="og:title" content="The Starry Night · Astra 6.2 vs. Astra 6.3">
+<meta property="og:description" content="Two interactive galleries, two films and one original score. Watch the same sky come together stroke by stroke.">
 <meta property="og:image" content="https://hijasonwang.com/assets/starry-night.webp">
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230c252d' width='32' height='32' rx='7'/%3E%3Cpath d='M3 19C8 19 7 7 18 7C29 7 29 23 19 23C13 23 12 13 18 13C22 13 23 19 18 18M5 23C9 22 8 18 11 17M11 24Q16 30 24 25' fill='none' stroke='%23e8c686' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./editions.css">
-<script defer src="./editions.js"></script>
+<link rel="stylesheet" href="./editions.css?v=2">
+<script defer src="./editions.js?v=2"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
 </head>
 <body>
@@ -47,7 +47,7 @@
  </div>
  <div id="interface">
    <header>
-    <nav class="editions" aria-label="Compare editions"><a href="./before/index.html" title="View the original gallery">Before</a><span aria-current="page">After</span></nav>
+    <nav class="editions" aria-label="Compare Astra galleries"><a href="./before/index.html" title="View the Astra 6.2 gallery"><small>Before</small><b>Astra 6.2</b></a><span aria-current="page"><small>After</small><b>Astra 6.3</b></span></nav>
     <div class="caption"><h1>The Starry Night</h1><p>Vincent van Gogh, 1889</p><button id="playFilm" aria-haspopup="dialog"><svg><use href="#i-play"/></svg>Play film</button></div>
     <div class="utilities">
      <button id="aboutOpen" aria-label="About the work" aria-haspopup="dialog" title="About the work"><svg><use href="#i-info"/></svg></button>
@@ -102,17 +102,15 @@
    <p class="byline">Vincent van Gogh, Saint-Rémy, June 1889</p>
    <p>This three-dimensional study follows the direction and color of the painted marks. Four passes build up the surface, from broad sweeps to the fine ridges of a lightly pressed brush. The depth is an interpretation of the painting.</p>
    <dl><div><dt>Canvas</dt><dd id="sizeText"></dd></div><div><dt>Brushstrokes</dt><dd id="strokesText"></dd></div><div><dt>Deepest paint</dt><dd id="peakText"></dd></div></dl>
-   <h3>Looking closer</h3>
+   <h3>Compare the two skies</h3>
+   <p>Astra 6.2 uses 48,000 separate brushstrokes. Astra 6.3 builds 53,400 strokes into one continuous surface. Try Detail to compare the grooves, or play the film and switch versions at 1:05 to see the same swirl in close-up.</p>
    <p>Double-click or double-tap a spot to inspect it. Choose Canvas for a full turn around the painting. Drag to rotate, pinch or scroll to zoom, and pan with two fingers or the right mouse button.</p>
    <p class="keys">Use 1–4 for views, the arrow keys to orbit, + and − to zoom, H to hide controls and R to reset.</p>
    <h3>Film score</h3>
    <p><em>Nocturne</em> begins with five piano notes timed to the first brushstrokes. Harp and strings join the piano as the sky fills in. The score uses <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener noreferrer">Versilian Studios’ CC0 orchestral samples</a>.</p>
    <a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" target="_blank" rel="noopener noreferrer">Public-domain source image <svg><use href="#i-external"/></svg></a>
  </dialog>
-<dialog id="cinema" aria-label="The Starry Night film"><video id="film" controls playsinline preload="none" aria-label="Gallery film"></video><span id="filmMessage" role="status"></span><progress id="filmProgress" aria-label="Loading film" hidden></progress><button id="replay" class="action" hidden>Play film</button><div class="filmActions"><button id="restartFilm" aria-label="Replay film" title="Replay film"><svg><use href="#i-reset"/></svg></button><button id="cinemaClose" aria-label="Close film" title="Close film (Escape)" autofocus><svg><use href="#i-close"/></svg></button></div></dialog></main>
-<script type="module" src="./viewer.js"></script>
+<dialog id="cinema" aria-label="The Starry Night film"></dialog></main>
+<script type="module" src="./viewer.js?v=2"></script>
 </body>
 </html>
-
-
-

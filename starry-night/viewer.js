@@ -1,8 +1,8 @@
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/OrbitControls.js';
-import {manifest,readPass,buildPaint,buildStretcher} from './paint.js';
-import {environment,loadRoom,lighting} from './lighting.js';
-import {filmPlayer} from './film.js';
+import {manifest,readPass,buildPaint,buildStretcher} from './paint.js?v=2';
+import {environment,loadRoom,lighting} from './lighting.js?v=2';
+import {filmPlayer} from './film.js?v=2';
 
 const $=id=>document.getElementById(id), all=selector=>[...document.querySelectorAll(selector)];
 const main=$('museum'), canvas=$('scene'), mobile=matchMedia('(max-width:760px)').matches;

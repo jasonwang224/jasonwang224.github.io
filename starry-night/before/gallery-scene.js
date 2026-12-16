@@ -1,3 +1,4 @@
+import {gallery} from '../unpack.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -62,7 +63,7 @@ export function makeGallery(scene, onReady) {
   group.name = 'Teal plaster gallery';
   scene.add(group);
   const loader = new GLTFLoader();
-  const ready = loader.loadAsync(new URL('./assets/gallery-v3/gallery.gltf?v=gallery-v3-final', import.meta.url).href).then(async gltf => {
+  const ready = gallery(loader,new URL('./assets/gallery-v3/gallery.gltf?v=gallery-v3-final', import.meta.url).href).then(async gltf => {
     const room = gltf.scene;
     let meshCount = 0, vertices = 0, lightCount = 0;
     const textures = new Set();

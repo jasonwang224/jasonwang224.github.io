@@ -1,3 +1,4 @@
+import {relief} from './unpack.js';
 import * as T from 'three';
 
 const paintBase = new URL('./assets/paint/', import.meta.url);
@@ -7,18 +8,13 @@ async function request(path) {
   return r;
 }
 export async function manifest() {
-  const m = await (await request('manifest.json')).json();
+  const m = await (await request('manifest.json?pack=1')).json();
   if (m.layers?.length !== 4 || !m.maxHeight || m.cols < 2 || m.rows < 2) throw Error('Invalid relief manifest');
   return m;
 }
 
 async function heightTexture(path, w, h) {
-  let bytes = new Uint8Array(await (await request(path)).arrayBuffer());
-  if (bytes[0]===31 && bytes[1]===139 && bytes.length!==2*w*h) {
-    if (!('DecompressionStream' in window)) throw Error('This browser cannot unpack the relief');
-    bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-  }
-  if (bytes.byteLength!==2*w*h) throw Error(`Wrong height grid size for ${path}`);
+  const bytes=await relief(new URL(path,paintBase),w,h);
   // RG stores the little-endian low and high bytes separately, with no quantization loss.
   const t = new T.DataTexture(bytes,w,h,T.RGFormat,T.UnsignedByteType);
   // Linear interpolation commutes with the weighted-byte decode, including
