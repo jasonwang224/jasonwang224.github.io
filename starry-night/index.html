@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071619">
+<title>The Starry Night · Vincent van Gogh, 1889</title>
+<meta name="description" content="See The Starry Night take shape in a 96-second film with an original score. Compare two interactive 3D interpretations and move the light across the painted swirls.">
+<meta property="og:title" content="The Starry Night · An interactive gallery">
+<meta property="og:description" content="Compare two interpretations of Van Gogh’s brushwork and watch the sky come together stroke by stroke.">
+<meta property="og:image" content="https://hijasonwang.com/assets/starry-night.webp">
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%230c252d' width='32' height='32' rx='7'/%3E%3Cpath d='M3 19C8 19 7 7 18 7C29 7 29 23 19 23C13 23 12 13 18 13C22 13 23 19 18 18M5 23C9 22 8 18 11 17M11 24Q16 30 24 25' fill='none' stroke='%23e8c686' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./editions.css">
+<script defer src="./editions.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" id="marks" aria-hidden="true" width="0" height="0">
+ <symbol id="i-gallery" viewBox="0 0 24 24"><path d="M4 8.5h16v12H4zM7 4h10m-5-2v2M8 18V15l4-3 4 3 2-1"/></symbol>
+ <symbol id="i-canvas" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 8h10v8H7z"/></symbol>
+ <symbol id="i-angle" viewBox="0 0 24 24"><path d="m6 6 12-3v18L6 18zM3.5 7v10m7-3 3-4 1 2"/></symbol>
+ <symbol id="i-detail" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2"/><path d="m15.4 15.4 5.8 5.8M6 10h8m-4-4v8"/></symbol>
+ <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v2.6m0 16.8V23M1 12h2.6m16.8 0H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></symbol>
+ <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 9a8.4 8.4 0 1 1 1 8M4 4v5h5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13-13 13"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10.5 11.5H12V17m-1.5 0h3M12 7.25v.5" /></symbol>
+ <symbol id="i-full" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+ <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M4 8h4V4m12 4h-4V4M4 16h4v4m12-4h-4v4"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+ <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+</svg>
+<main id="museum" class="gallery waiting">
+ <canvas id="scene" tabindex="0" aria-label="The Starry Night in three dimensions. Drag to rotate, scroll or pinch to zoom, right-drag to pan, and double-click to inspect a spot."></canvas>
+ <div id="shade"></div>
+ <div id="status" role="status" aria-live="polite" aria-atomic="true">
+   <svg class="swirl" viewBox="0 0 100 58" aria-hidden="true"><path d="M2 38C23 41 30 6 56 6C88 6 89 44 62 44C42 44 42 19 57 19C68 19 70 33 59 32M5 45Q22 48 32 30M42 40Q63 69 92 38"/><path d="M11 29Q20 28 29 16M35 22C49 0 83 9 76 29M21 49Q30 44 34 37M75 51Q91 46 96 34"/></svg>
+   <p id="statusText">Preparing the gallery</p>
+   <progress id="progress" max="100" value="4" aria-label="Loading gallery"></progress>
+   <button id="fallbackFilm" class="action" aria-haspopup="dialog" hidden><svg><use href="#i-play"/></svg>Play film</button>
+   <button id="retry" class="action" hidden>Retry gallery</button>
+ </div>
+ <div id="interface">
+   <header>
+    <nav class="editions" aria-label="Compare editions"><a href="./before/index.html" title="View the original gallery">Before</a><span aria-current="page">After</span></nav>
+    <div class="caption"><h1>The Starry Night</h1><p>Vincent van Gogh, 1889</p><button id="playFilm" aria-haspopup="dialog"><svg><use href="#i-play"/></svg>Play film</button></div>
+    <div class="utilities">
+     <button id="aboutOpen" aria-label="About the work" aria-haspopup="dialog" title="About the work"><svg><use href="#i-info"/></svg></button>
+     <button id="hide" aria-label="Hide controls" title="Hide controls (H)"><svg><use href="#i-eye"/></svg></button>
+     <button id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen (F)"><svg><use href="#i-full"/></svg></button>
+    </div>
+   </header>
+   <nav class="bar" aria-label="Painting controls">
+    <div class="viewButtons" role="group" aria-label="Camera view">
+     <button data-view="gallery" aria-pressed="true" title="Return to the gallery (1)"><svg><use href="#i-gallery"/></svg><span>Gallery</span></button>
+     <button data-view="canvas" aria-pressed="false" title="View the entire canvas and freely rotate (2)"><svg><use href="#i-canvas"/></svg><span>Canvas</span></button>
+     <button data-view="angle" aria-pressed="false" title="View the painting from the side (3)"><svg><use href="#i-angle"/></svg><span>Angled</span></button>
+     <button data-view="detail" aria-pressed="false" title="Inspect the brushwork (4)"><svg><use href="#i-detail"/></svg><span>Detail</span></button>
+    </div>
+    <div class="toolButtons">
+     <button id="lightOpen" aria-controls="lightPanel" aria-expanded="false" title="Adjust the light"><svg><use href="#i-light"/></svg><span>Light</span></button>
+     <button id="layersOpen" aria-controls="layersPanel" aria-expanded="false" title="Inspect the paint layers"><svg><use href="#i-layers"/></svg><span>Layers</span></button>
+     <button id="reset" aria-label="Reset view and lighting" title="Reset view and lighting (R)"><svg><use href="#i-reset"/></svg></button>
+    </div>
+   </nav>
+   <div class="zoom" role="group" aria-label="Zoom">
+    <button id="zoomIn" aria-label="Zoom in" title="Zoom in (+)"><svg><use href="#i-plus"/></svg></button>
+    <button id="zoomOut" aria-label="Zoom out" title="Zoom out (−)"><svg><use href="#i-minus"/></svg></button>
+   </div>
+   <aside class="sheet" id="lightPanel" aria-labelledby="lightTitle" hidden>
+    <div class="heading"><h2 id="lightTitle">Light</h2><button data-close aria-label="Close light controls"><svg><use href="#i-close"/></svg></button></div>
+    <div class="lightTrack" id="directionPad" aria-hidden="true"><svg viewBox="0 0 228 144"><ellipse cx="114" cy="72" rx="102" ry="61"/><ellipse cx="114" cy="72" rx="58" ry="35"/><path d="M12 72H216M114 11V133"/><line id="bearing" x1="114" y1="72" x2="52" y2="40"/><g id="sun"><circle r="5.5"/><path d="M0-14v3M0 14v-3M-14 0h3m25 0h-3M-10-10l2 2m18 18-2-2M-10 10l2-2M10-10l-2 2"/></g></svg></div>
+    <div class="row"><label for="azimuth">Direction</label><output id="azimuthOut" for="azimuth"></output></div>
+    <input id="azimuth" type="range" min="-180" max="180" value="145">
+    <div class="row"><label for="elevation">Height</label><output id="elevationOut" for="elevation"></output></div>
+    <input id="elevation" type="range" min="7" max="85" value="29">
+    <button class="action" id="sweep" aria-pressed="false"><svg><use href="#i-play"/></svg><span>Move the light</span></button>
+   </aside>
+   <aside class="sheet" id="layersPanel" aria-labelledby="layersTitle" hidden>
+    <div class="heading"><h2 id="layersTitle">Paint layers</h2><button data-close aria-label="Close layer controls"><svg><use href="#i-close"/></svg></button></div>
+    <div role="group" class="passes" aria-label="Cumulative paint passes">
+      <button data-pass="1" aria-pressed="false" aria-label="First pass">1</button>
+      <button data-pass="2" aria-pressed="false" aria-label="First two passes">2</button>
+      <button data-pass="3" aria-pressed="false" aria-label="First three passes">3</button>
+      <button data-pass="4" aria-pressed="true" aria-label="All four passes">4</button>
+    </div>
+    <p id="passText" aria-live="polite"></p>
+    <div class="row split"><label for="clay">Unpainted relief</label><input id="clay" type="checkbox" role="switch"></div>
+    <div class="row"><label for="quality">Mesh detail</label><select id="quality"><option value="1">Full</option><option value="2">Balanced</option><option value="4">Lightweight</option></select></div>
+    <p class="note" id="meshText"></p>
+   </aside>
+ </div>
+ <button id="reveal" aria-label="Show controls" title="Show controls (H)" hidden><svg><use href="#i-eye"/></svg></button>
+ <div id="message" role="status" aria-live="polite" hidden></div>
+ <dialog id="about" aria-labelledby="aboutTitle">
+   <div class="heading"><h2 id="aboutTitle">The Starry Night</h2><button id="aboutClose" aria-label="Close" autofocus><svg><use href="#i-close"/></svg></button></div>
+   <p class="byline">Vincent van Gogh, Saint-Rémy, June 1889</p>
+   <p>This three-dimensional study follows the direction and color of the painted marks. Four passes build up the surface, from broad sweeps to the fine ridges of a lightly pressed brush. The depth is an interpretation of the painting.</p>
+   <dl><div><dt>Canvas</dt><dd id="sizeText"></dd></div><div><dt>Brushstrokes</dt><dd id="strokesText"></dd></div><div><dt>Deepest paint</dt><dd id="peakText"></dd></div></dl>
+   <h3>Looking closer</h3>
+   <p>Double-click or double-tap a spot to inspect it. Choose Canvas for a full turn around the painting. Drag to rotate, pinch or scroll to zoom, and pan with two fingers or the right mouse button.</p>
+   <p class="keys">Use 1–4 for views, the arrow keys to orbit, + and − to zoom, H to hide controls and R to reset.</p>
+   <h3>Film score</h3>
+   <p><em>Nocturne</em> begins with five piano notes timed to the first brushstrokes. Harp and strings join the piano as the sky fills in. The score uses <a href="https://github.com/sgossner/VSCO-2-CE" target="_blank" rel="noopener noreferrer">Versilian Studios’ CC0 orchestral samples</a>.</p>
+   <a href="https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg" target="_blank" rel="noopener noreferrer">Public-domain source image <svg><use href="#i-external"/></svg></a>
+ </dialog>
+<dialog id="cinema" aria-label="The Starry Night film"><video id="film" controls playsinline preload="none" aria-label="Gallery film"></video><span id="filmMessage" role="status"></span><progress id="filmProgress" aria-label="Loading film" hidden></progress><button id="replay" class="action" hidden>Play film</button><div class="filmActions"><button id="restartFilm" aria-label="Replay film" title="Replay film"><svg><use href="#i-reset"/></svg></button><button id="cinemaClose" aria-label="Close film" title="Close film (Escape)" autofocus><svg><use href="#i-close"/></svg></button></div></dialog></main>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>
+
+
+

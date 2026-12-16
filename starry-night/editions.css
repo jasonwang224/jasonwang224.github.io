@@ -1,0 +1,39 @@
+/* One control in both viewers, so switching editions doesn't move the target. */
+nav.editions{
+  --placement:clamp(20px,2.5vw,48px);
+  position:absolute;top:max(var(--placement),env(safe-area-inset-top));right:clamp(225px,16vw,275px);
+  display:flex;gap:2px;width:max-content;
+  padding:3px;border:1px solid #d7e2d738;border-radius:12px;
+  background:rgba(8,25,29,.87);backdrop-filter:blur(18px);
+  box-shadow:0 6px 25px #0002,inset 0 1px #ffffff07;pointer-events:auto;
+  font:500 13px/1 "Segoe UI",system-ui,sans-serif;text-shadow:none;
+}
+.editions a,.editions span{
+  display:flex;align-items:center;justify-content:center;min-width:72px;
+  min-height:34px;padding:0 14px;color:#eeeadd;letter-spacing:.012em;
+  text-decoration:none;border-radius:8px;
+}
+.editions [aria-current]{color:#f1d397;background:#e1be7928;}
+.editions a:hover,.editions a:focus-visible{background:#f9edc61a;color:#ffe4ae}
+.editions a:focus-visible{outline:2px solid #edcd8e;outline-offset:1px}
+#gallery .editions{z-index:6}
+#gallery.immersive .editions{display:none}
+@media(max-width:1100px),(max-height:600px){
+  nav.editions{left:auto;right:clamp(16px,2.6vw,36px);transform:none;top:max(77px,calc(env(safe-area-inset-top) + 55px))}
+  .editions a,.editions span{min-width:62px;padding:0 11px;min-height:32px;font-size:12px}
+  #gallery .masthead h1+p{max-width:calc(100vw - 190px)}
+  #gallery .editions{top:max(75px,calc(env(safe-area-inset-top) + 55px))}
+}
+@media(max-width:380px){
+  .editions a,.editions span{min-width:57px;padding:0 9px}
+  #gallery .masthead h1+p{font-size:11px;max-width:calc(100vw - 162px)}
+}
+@media(max-height:460px) and (max-width:760px) and (orientation:landscape){
+  nav.editions,#gallery .editions{top:max(63px,calc(env(safe-area-inset-top) + 50px))}
+  #gallery .masthead h1{font-size:24px}
+  #gallery .masthead h1+p{font-size:12px}
+}
+@media(min-width:761px) and (max-width:1100px),(min-width:761px) and (max-height:600px){
+  #gallery .editions a,#gallery .editions span{min-height:28px}
+}
+

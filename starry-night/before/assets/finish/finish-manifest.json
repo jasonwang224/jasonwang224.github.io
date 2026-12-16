@@ -1,0 +1,125 @@
+{
+  "atlasSize": 2048,
+  "tileSize": 512,
+  "tilePadding": 8,
+  "columns": 4,
+  "rows": 4,
+  "UV": "u=(variant+(8+cross*495)/512)/4; v=1-(layerIndex+(8+along*495)/512)/4",
+  "heightScaleM": 0.0001,
+  "roughnessEncoded": "actual linear scalar",
+  "coatWeightMultiplier": 0.08,
+  "variants": [
+    {
+      "brush": 1,
+      "variant": 0,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.46138834953308105,
+      "glossyFacePercent": 18.262226847034338
+    },
+    {
+      "brush": 1,
+      "variant": 1,
+      "roughnessMin": 0.2239537537097931,
+      "roughnessMax": 0.47999998927116394,
+      "glossyFacePercent": 12.54755788241415
+    },
+    {
+      "brush": 1,
+      "variant": 2,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.4503692388534546,
+      "glossyFacePercent": 13.70398673257024
+    },
+    {
+      "brush": 1,
+      "variant": 3,
+      "roughnessMin": 0.21915100514888763,
+      "roughnessMax": 0.44310352206230164,
+      "glossyFacePercent": 12.45610041623309
+    },
+    {
+      "brush": 2,
+      "variant": 0,
+      "roughnessMin": 0.22226040065288544,
+      "roughnessMax": 0.469714879989624,
+      "glossyFacePercent": 10.182264568158168
+    },
+    {
+      "brush": 2,
+      "variant": 1,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.47999998927116394,
+      "glossyFacePercent": 14.818141909469304
+    },
+    {
+      "brush": 2,
+      "variant": 2,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.44246333837509155,
+      "glossyFacePercent": 16.207888917793962
+    },
+    {
+      "brush": 2,
+      "variant": 3,
+      "roughnessMin": 0.20633062720298767,
+      "roughnessMax": 0.45620959997177124,
+      "glossyFacePercent": 17.395616545265348
+    },
+    {
+      "brush": 3,
+      "variant": 0,
+      "roughnessMin": 0.234780952334404,
+      "roughnessMax": 0.47999998927116394,
+      "glossyFacePercent": 12.313020291363163
+    },
+    {
+      "brush": 3,
+      "variant": 1,
+      "roughnessMin": 0.2279479056596756,
+      "roughnessMax": 0.47999998927116394,
+      "glossyFacePercent": 4.32939321019771
+    },
+    {
+      "brush": 3,
+      "variant": 2,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.44181028008461,
+      "glossyFacePercent": 12.768681711758584
+    },
+    {
+      "brush": 3,
+      "variant": 3,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.45573359727859497,
+      "glossyFacePercent": 11.387470733610822
+    },
+    {
+      "brush": 4,
+      "variant": 0,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.47999998927116394,
+      "glossyFacePercent": 13.209709937565037
+    },
+    {
+      "brush": 4,
+      "variant": 1,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.47001534700393677,
+      "glossyFacePercent": 12.621943288241416
+    },
+    {
+      "brush": 4,
+      "variant": 2,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.4557049572467804,
+      "glossyFacePercent": 17.20497853798127
+    },
+    {
+      "brush": 4,
+      "variant": 3,
+      "roughnessMin": 0.20000000298023224,
+      "roughnessMax": 0.4426227807998657,
+      "glossyFacePercent": 18.721953043704474
+    }
+  ]
+}

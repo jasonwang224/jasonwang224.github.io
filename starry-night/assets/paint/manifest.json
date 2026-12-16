@@ -1,0 +1,50 @@
+{
+  "width": 1.31,
+  "height": 1.0373478729133012,
+  "cols": 3073,
+  "rows": 2433,
+  "totalStrokes": 53400,
+  "totalVertices": 7476609,
+  "maxHeight": 0.0125,
+  "layers": [
+    {
+      "id": 1,
+      "name": "Ground",
+      "count": 3600,
+      "brushWidthMM": 17.2,
+      "height": "p1.bin.gz",
+      "color": "p1.webp",
+      "finish": "f1.png"
+    },
+    {
+      "id": 2,
+      "name": "Body",
+      "count": 8800,
+      "brushWidthMM": 10.5,
+      "height": "p2.bin.gz",
+      "color": "p2.webp",
+      "finish": "f2.png"
+    },
+    {
+      "id": 3,
+      "name": "Movement",
+      "count": 16700,
+      "brushWidthMM": 6.4,
+      "height": "p3.bin.gz",
+      "color": "p3.webp",
+      "finish": "f3.png"
+    },
+    {
+      "id": 4,
+      "name": "Accents",
+      "count": 24300,
+      "brushWidthMM": 3.4,
+      "height": "p4.bin.gz",
+      "color": "p4.webp",
+      "finish": "f4.png"
+    }
+  ],
+  "source": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+  "imageSHA1": "6ca6530a25275541c6dbb0a3f40e48d5f610cb5e",
+  "method": "Cumulative brush deposition along a multiscale RGB direction field"
+}

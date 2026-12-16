@@ -1,0 +1,67 @@
+{
+  "version": "blender-gallery-v3",
+  "sourceApplication": "5.2.3 LTS",
+  "coordinateSystem": "X right, Y up, Z toward viewer; Blender glTF export_yup=False",
+  "nativeGalleryObjects": 125,
+  "exportNodes": 128,
+  "files": [
+    {
+      "file": "gallery.bin",
+      "bytes": 20762724,
+      "sha256": "770d04c0d4119dba4b3addc00e08692a6180f8bfe964986c296ed7caff479c07"
+    },
+    {
+      "file": "textures/plaster-web-normal.png",
+      "bytes": 14368490,
+      "sha256": "f44bb52028dc2eb5f9c1a9a86801b17f8efee4bd1eea18099bb588e9cd4c1e40"
+    },
+    {
+      "file": "textures/plaster-web-albedo.jpg",
+      "bytes": 217510,
+      "sha256": "9f999be90cf11b8ce429a5dacab6265109a550ad969485348b77c82fae0c6fd9"
+    },
+    {
+      "file": "textures/plaster-web-roughness.png",
+      "bytes": 2571852,
+      "sha256": "2fc5ef08e1dd8dc4071ce6ff8f7d10b019d8377730300ef78845e65cabfbec7a"
+    },
+    {
+      "file": "textures/wood_straight-normal.png",
+      "bytes": 979418,
+      "sha256": "1c944bd660b2d11f4fb5cf515af5e4201e7c0c69678edb3fa80e0a788dfd1d4f"
+    },
+    {
+      "file": "textures/wood_straight-albedo.jpg",
+      "bytes": 310403,
+      "sha256": "eeb53e7ad0380dc8f1896c8cbf6efc429ad49100d0fe457f6b0faaa86bd623e0"
+    },
+    {
+      "file": "textures/wood_straight-roughness.png",
+      "bytes": 1096242,
+      "sha256": "d08f0d4cdfa5648358563dd30d911763a17b6aeb493b4139f019165ba0a5cf15"
+    },
+    {
+      "file": "textures/wood_cathedral-normal.png",
+      "bytes": 984448,
+      "sha256": "2a6fb0de168a90e65d455db9646ff8bd36d4b2ec10e5157218865b9670da8be8"
+    },
+    {
+      "file": "textures/wood_cathedral-albedo.jpg",
+      "bytes": 314772,
+      "sha256": "6f81325fbadf9b44d9a286fe5406101cd1b3b7dbe3070ef38e969e9a5a436351"
+    },
+    {
+      "file": "textures/wood_cathedral-roughness.png",
+      "bytes": 1086695,
+      "sha256": "d8746355d30b6e56d5f3b9e8f5b28a530c4c80deb716646ba415e7087ca7bc97"
+    }
+  ],
+  "geometryUnchanged": true,
+  "materialAuthoring": "Editable native Blender nodes; color, roughness, tangent normals baked in Cycles",
+  "textureMasters": "4096px unique plaster; 2048px straight and cathedral walnut; web plaster normal3072, color/roughness2048",
+  "modeledWallWearFragments": 59,
+  "webFixtureShadow": "Fixture shadows softened by disabling their small punctual shadow casters; canvas and room remain physically shadowed",
+  "wallVertices": 326796,
+  "wallReliefMM": 3.595411777496338,
+  "localizedWearSpacingMM": 1.6666666666666667
+}
