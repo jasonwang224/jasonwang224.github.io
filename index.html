@@ -1,111 +1,187 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" id="top">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eef1f5">
-  <title>Jason Wang — A little curiosity, made real.</title>
-  <meta name="description" content="Play Emberwild, explore The Starry Night in 3D, and meet Nudge on Jason Wang’s personal site.">
+  <meta name="theme-color" content="#a4d8ff">
+  <title>Jason Wang — Games, apps &amp; interactive art</title>
+  <meta name="description" content="Hi, I’m Jason. Play Emberwild, step into The Starry Night, meet Nudge, or explore a 3D design for my sink.">
   <link rel="canonical" href="https://hijasonwang.com/">
-  <meta property="og:title" content="Jason Wang — A little curiosity, made real.">
-  <meta property="og:description" content="Projects, playful experiments, and a little world called Emberwild. Come have a look around.">
+  <meta property="og:title" content="Jason Wang — Games, apps &amp; interactive art">
+  <meta property="og:description" content="A collection of games, apps, and little worlds you can step into.">
   <meta property="og:url" content="https://hijasonwang.com/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://hijasonwang.com/assets/emberwild.jpg">
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
-  <style>
-    #starry-night-heading { font-size: min(44px, 4.65vw); }
-    @media (max-width: 760px) {
-      #starry-night-heading { font-size: min(37px, 9.4vw); }
-      #starry-night details[open] + .project-year { display: none; }
-    }
-  </style>
-  <script defer src="./site.js"></script>
+  <meta property="og:image" content="https://hijasonwang.com/assets/lake-day.webp">
+  <meta property="og:image:alt" content="A traveler and a white cat looking out across a mountain lake.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/favicon.svg?v=cat" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('jason-theme') === 'night') {
+        document.documentElement.dataset.theme = 'night';
+        document.querySelector('meta[name=theme-color]').content = '#06163e';
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css?v=lake1">
+  <script defer src="./site.js?v=lake1"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="page-shell">
-  <header class="site-header">
-    <a class="identity" href="#top" aria-label="Jason Wang, home"><span class="monogram" aria-hidden="true">j<span>.</span></span><span>Jason Wang</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Projects</a><a href="#about">About</a><a class="github-link" href="https://github.com/jasonwang224" target="_blank" rel="noopener noreferrer">GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></nav>
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 13.5a9 9 0 0 1-10.4-10.4A9 9 0 1 0 20.9 13.5Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M11 4 5.5 9H2.8v6h2.7l5.5 5z"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/></symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="#top"><img src="./assets/favicon.svg?v=cat" width="38" height="32" alt="">Jason Wang</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/jasonwang224">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </nav>
+    <div class="tools">
+      <button type="button" class="tool sound" hidden aria-label="Ambient sound" aria-pressed="false" title="Play ambient sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#audio"/><path class="off" d="m16 10 5 5m-5 0 5-5"/><path class="on" d="M15 8.6a5 5 0 0 1 0 6.8m3-9.8a9 9 0 0 1 0 12.8"/></svg>
+      </button>
+      <button type="button" class="tool theme" hidden aria-label="Night mode" aria-pressed="false" title="Switch to night">
+        <svg aria-hidden="true"><use class="off" href="#moon"/><use class="on" href="#sun"/></svg>
+      </button>
+      <button type="button" class="tool menu" hidden aria-label="Navigation" aria-controls="nav" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M3 8h18M3 16h18"/><path class="on" d="m5 5 14 14M5 19 19 5"/></svg>
+      </button>
+    </div>
   </header>
   <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-heading">
-      <div class="hero-copy">
-        <p class="introduction"><span class="hello" aria-hidden="true">✳</span> Hi, I’m Jason.</p>
-        <h1 id="hero-heading">A little curiosity.<br>Made real.</h1>
-        <p class="hero-description">I make things you can explore.<br>Sometimes, that means an entire little world.</p>
-        <a class="button button-ink" href="#work">Explore my projects <span class="button-spark" aria-hidden="true">✳</span></a>
+    <section class="hero" aria-labelledby="intro">
+      <div class="landscape" aria-hidden="true">
+        <div class="day"></div><div class="night"></div>
+        <div class="glints"></div>
       </div>
-      <div class="hero-art" id="hero-art">
-        <div class="art-frame"><img class="sculpture" src="./assets/curiosity-loop.png" alt="An orange and lavender sculptural loop, like a portal into another world." width="1024" height="1024" fetchpriority="high"></div>
-        <span class="art-caption">Ideas don’t have to stay ideas.</span>
+      <div class="welcome wrap">
+        <h1 id="intro">Hi, I’m <em>Jason.</em></h1>
+        <p>I make games, apps, and little worlds you can step into.</p>
+        <a class="cta" href="#work">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
       </div>
-      <div class="hero-bottom"><span>A personal collection of things I’m making.</span><a href="#work" class="scroll-link">Take a look below <span aria-hidden="true">⌄</span></a></div>
     </section>
-    <section class="work-section" id="work" aria-labelledby="work-heading">
-      <div class="section-heading"><div><p class="section-kicker">From idea to something you can explore</p><h2 id="work-heading">Selected work.</h2></div><span class="section-note">Made to be explored.</span></div>
-      <article class="project" aria-labelledby="emberwild-heading">
-        <a class="project-visual" href="/emberwild/" aria-label="Play Emberwild, The Verdant Crown">
-          <img src="./assets/emberwild.jpg" alt="Emberwild’s colorful fantasy village, with cobblestone paths, timber houses, and tiny adventurers." width="1280" height="720" loading="lazy">
-          <div class="project-shade"></div>
-          <span class="project-type">A world in your browser</span>
-          <span class="project-play"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg> Play Emberwild</span>
-        </a>
-        <div class="project-info"><div class="project-title"><h3 id="emberwild-heading">Emberwild<span class="tiny-spark" aria-hidden="true">✳</span></h3><p>The Verdant Crown</p></div><div class="project-description"><p>A little world. A grand adventure. Pick your hero, wander a painted fantasy landscape, and see what’s around the next corner.</p><div class="project-tags"><span>Browser RPG</span><span>Single-player</span><span>Babylon.js</span></div></div></div>
-        <div class="project-details"><details><summary>A closer look <span aria-hidden="true">+</span></summary><div class="details-content"><p>Choose a knight, mage, or ranger and step into Emberwild. Explore the valley, meet its inhabitants, and take on quests. Your adventure saves in your browser.</p><p>On a computer, move with WASD or the arrow keys. Press Space to attack, E to interact, and Escape for settings.</p><a class="text-link" href="https://github.com/jasonwang224/emberwild" target="_blank" rel="noopener noreferrer">Explore the source on GitHub</a></div></details><span class="project-year">An ongoing adventure</span></div>
-      </article>
-      <article class="project" id="starry-night" aria-labelledby="starry-night-heading" style="margin-top: 72px;">
-        <a class="project-visual" href="/starry-night/" aria-label="Enter The Starry Night gallery">
-          <img src="./assets/starry-night.webp" alt="Van Gogh’s The Starry Night under a brass picture light on a deep teal gallery wall." width="1600" height="900" loading="lazy" decoding="async">
-          <span class="project-type">3D gallery</span>
-          <span class="project-play">Enter the gallery <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-        <div class="project-info">
-          <div class="project-title"><h3 id="starry-night-heading">The Starry Night<span class="tiny-spark" aria-hidden="true">✳</span></h3><p>Astra 6.2 vs. Astra 6.3</p></div>
-          <div class="project-description"><p>What changes when you rebuild the same painting with a new model? Switch between Astra 6.2 and 6.3, then move the light across the sky to see the ridges and shadows in 53,400 brushstrokes.</p><div class="project-tags"><span>Interactive 3D</span><span>Blender</span><span>Film comparison</span></div></div>
+    <section class="work wrap" id="work" aria-labelledby="work-heading">
+      <div class="section-head">
+        <h2 id="work-heading"><svg class="flower" viewBox="0 0 26 30" fill="none" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="#2f6948" d="M12 14h2v15h-2zm-2 8h2v4H7v-2H5v-2H3v-4h5v2h2zm4 0v-3h2v-2h3v-2h5v4h-2v2h-2v1z"/>
+          <path fill="#72a94c" d="M3 18h5v2h2v2H7v-2H3zm13 1v-2h3v-2h5v2h-4v2z"/>
+          <path fill="#ec6028" d="M8 2h2V0h5v2h2v3h5v2h2v4h-2v2h-3v3h-2v2h-4v-2h-2v2H6v-2H4v-4H2V7h2V5h4z"/>
+          <path fill="#ff913c" d="M10 0h5v2h-5V4H8V2h2zM4 5h4v2H4v3H2V7h2zm13 0h5v2h-5zM6 12h2v3H6z"/>
+          <path fill="#ffd044" d="M10 6h5v2h2v3h-2v2h-5v-2H8V8h2z"/><path fill="#633621" d="M11 8h3v3h-3z"/>
+        </svg>Selected projects</h2>
+        <div class="layouts" role="group" aria-label="Project layout" hidden>
+          <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><svg aria-hidden="true"><use href="#grid"/></svg></button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label="List view" title="List view"><svg aria-hidden="true"><use href="#list"/></svg></button>
         </div>
-        <div class="project-details">
+      </div>
+      <div class="projects">
+        <article class="project" id="emberwild" aria-labelledby="emberwild-heading">
+          <a class="showcase" href="/emberwild/" aria-label="Play Emberwild">
+            <div class="art emberwild-art">
+              <img src="./assets/hearthglen.webp" width="1240" height="776" alt="Cover illustration of Emberwild’s knight, mage, and ranger in Hearthglen village." decoding="async">
+            </div>
+            <div class="caption">
+              <h3 id="emberwild-heading">Emberwild <svg aria-hidden="true"><use href="#out"/></svg></h3>
+              <p class="category">Browser RPG</p>
+            </div>
+          </a>
+          <p class="description">Choose a hero, meet the villagers of Hearthglen, and set out to restore the Verdant Crown.</p>
           <details>
-            <summary>A closer look <span aria-hidden="true">+</span></summary>
-            <div class="details-content">
-              <p>The original gallery uses 48,000 brushstrokes. For Astra 6.3, the painting was rebuilt in four layers with 53,400 strokes and nearly 7.5 million points of relief.</p>
-              <p>Play either 96-second film and switch versions at the same moment. Try it a minute in, when the camera glides over the central swirl. Each model arranged the same piece of music for its own film.</p>
-              <a class="text-link" href="/starry-night/?view=detail">See the brushwork up close</a>
+            <summary>Project notes <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="notes">
+              <p>Emberwild is a single-player game I built with Babylon.js. Play as a knight, mage, or ranger. Your adventure saves in your browser.</p>
+              <p>Move with WASD or the arrow keys. Press Space to attack, E to interact, and Escape for settings.</p>
+              <a class="more" href="https://github.com/jasonwang224/emberwild">Source on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
             </div>
           </details>
-          <span class="project-year">After Vincent van Gogh, 1889</span>
-        </div>
-      </article>
-      <article class="project nudge-project" aria-labelledby="nudge-heading" style="margin-top: 72px;">
-        <a class="project-visual nudge-visual" href="/nudge-ios/" aria-label="Explore Nudge, a personal iPhone reminder app" style="background: #f5e8df; display: flex; align-items: center; justify-content: center;">
-          <span class="nudge-phone" style="position: relative; display: block; height: 91%; max-width: 54%; aspect-ratio: 1125 / 2436; padding: clamp(4px, .65vw, 8px); border-radius: clamp(20px, 3.2vw, 42px); background: #232323; box-shadow: 0 18px 35px rgba(76, 51, 40, .22), inset 0 0 0 2px #595653; overflow: hidden;">
-            <img src="/nudge-ios/images/app-today.png" alt="Nudge’s Today screen with Bell Buddy and reminders" width="1125" height="2436" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover; border-radius: clamp(15px, 2.6vw, 34px);">
-            <span aria-hidden="true" style="position: absolute; z-index: 1; top: clamp(4px, .65vw, 8px); left: 50%; transform: translateX(-50%); width: 42%; height: 3.3%; min-height: 8px; background: #232323; border-radius: 0 0 12px 12px;"></span>
-          </span>
-          <span class="project-type">A little more headspace</span>
-          <span class="project-play">Explore Nudge</span>
-        </a>
-        <div class="project-info">
-          <div class="project-title"><h3 id="nudge-heading">Nudge<span class="tiny-spark" aria-hidden="true">✳</span></h3><p>Reminders with a little personality</p></div>
-          <div class="project-description"><p>A personal iPhone reminder app for the little things, with a calm daily view, flexible routines, and a friendly Bell Buddy.</p><div class="project-tags"><span>iPhone app</span><span>SwiftUI</span><span>Local reminders</span></div></div>
-        </div>
-        <div class="project-details"><details><summary>A closer look <span aria-hidden="true">+</span></summary><div class="details-content"><p>Set a reminder, choose a repeat or a nudge interval, and see what’s next in the Today view. Your reminders stay on your iPhone, and Bell Buddy keeps you company.</p><a class="text-link" href="https://github.com/jasonwang224/nudge-ios" target="_blank" rel="noopener noreferrer">Explore the source on GitHub</a></div></details><span class="project-year">Made for iPhone</span></div>
-      </article>
-      <div class="more-work"><span class="small-loop" aria-hidden="true">✳</span><p>There’s always another idea.<br><span>Follow along as the collection grows.</span></p><a class="text-link" href="https://github.com/jasonwang224?tab=repositories" target="_blank" rel="noopener noreferrer">See what’s on GitHub</a></div>
+        </article>
+        <article class="project" id="starry-night" aria-labelledby="starry-night-heading">
+          <a class="showcase" href="/starry-night/" aria-label="Enter The Starry Night gallery">
+            <div class="art starry-night-art">
+              <img src="./assets/canvas.webp" width="1320" height="1069" alt="The swirling blue sky and golden stars of the three-dimensional painting." decoding="async">
+            </div>
+            <div class="caption">
+              <h3 id="starry-night-heading">The Starry Night <svg aria-hidden="true"><use href="#out"/></svg></h3>
+              <p class="category">3D gallery &amp; film</p>
+            </div>
+          </a>
+          <p class="description">Move a light across 53,400 brushstrokes in a 3D study of Van Gogh’s night sky.</p>
+          <details>
+            <summary>Project notes <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="notes">
+              <p>I wanted to see what would change if two models rebuilt the same painting. The Astra 6.2 gallery has 48,000 brushstrokes. The Astra 6.3 version layers 53,400 strokes over nearly 7.5 million points of relief.</p>
+              <p>Switch between the two 96-second films at the same moment. Try it a minute in, when the camera passes over the central swirl.</p>
+              <a class="more" href="/starry-night/?view=detail">See the brushwork up close <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </details>
+        </article>
+        <article class="project" id="nudge" aria-labelledby="nudge-heading">
+          <a class="showcase" href="/nudge-ios/" aria-label="Explore Nudge for iPhone">
+            <div class="art nudge-art">
+              <div class="phone">
+                <img src="./assets/today.webp" width="680" height="1472" loading="lazy" alt="Nudge on iPhone, with the next reminder to feed the cat.">
+              </div>
+              <div class="buddy" aria-hidden="true"><img src="./assets/buddy.webp" width="600" height="600" loading="lazy" alt=""></div>
+            </div>
+            <div class="caption">
+              <h3 id="nudge-heading">Nudge <svg aria-hidden="true"><use href="#out"/></svg></h3>
+              <p class="category">iOS app</p>
+            </div>
+          </a>
+          <p class="description">An iPhone app that keeps nudging you until the task is done, with a little help from Bell Buddy.</p>
+          <details>
+            <summary>Project notes <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="notes">
+              <p>I made Nudge in SwiftUI for reminders that need a second chance. Pick a routine, choose how often to get a nudge, and check the Today view to see what’s next.</p>
+              <a class="more" href="https://github.com/jasonwang224/nudge-ios">Source on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </details>
+        </article>
+        <article class="project" id="sink-guard" aria-labelledby="sink-guard-heading">
+          <a class="showcase" href="/sink-guard-studio/" aria-label="Open Sink Guard Studio">
+            <div class="art sink-guard-art">
+              <img src="./assets/sink-guard.webp" width="1280" height="800" loading="lazy" alt="A render of the removable honeycomb cover casting a shadow on blue.">
+            </div>
+            <div class="caption">
+              <h3 id="sink-guard-heading">Sink Guard Studio <svg aria-hidden="true"><use href="#out"/></svg></h3>
+              <p class="category">3D design</p>
+            </div>
+          </a>
+          <p class="description">A custom-fit cover for my sink. Rotate the model and see how the honeycomb grid rests on the rim.</p>
+          <details>
+            <summary>Project notes <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="notes">
+              <p>I built this viewer to check how a 3D-printed cover would sit on the narrow shelf inside the sink. The model lets you inspect the fit from angles that are hard to see in real life.</p>
+              <a class="more" href="/sink-guard-studio/">Inspect the fit in 3D <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </details>
+        </article>
+      </div>
     </section>
-    <section class="about-section" id="about" aria-labelledby="about-heading">
-      <div class="about-left"><div class="name-seal" aria-hidden="true">jw<span>✳</span></div><p>A small introduction</p></div>
-      <div class="about-copy"><h2 id="about-heading">A home for the<br>things I make.</h2><p>I’m Jason Wang. This is my corner of the internet: a place for projects, experiments, and things that started with “what if?”</p><p>Emberwild is one of those ideas made real. I’m building this collection one project at a time, with room for whatever comes next.</p><div class="about-signature">Thanks for stopping by.<span>Jason</span></div></div>
+    <section class="about wrap" id="about" aria-labelledby="about-heading">
+      <div>
+        <h2 id="about-heading">A little about <em>me.</em></h2>
+        <p>I’m Jason Wang. I like building things I can play with, use every day, or turn over in my hands.</p>
+        <p>Sometimes that starts with a missed reminder. Other times I’m wondering what a Van Gogh brushstroke would look like from the side.</p>
+        <a class="more" href="https://github.com/jasonwang224?tab=repositories">More projects on GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <img src="./assets/desk.webp" width="1000" height="667" alt="The little white cat, now asleep on the backpack beside an open laptop." loading="lazy">
     </section>
-    <section class="elsewhere" id="elsewhere" aria-labelledby="elsewhere-heading"><div><p>Keep exploring</p><h2 id="elsewhere-heading">See what’s next.</h2></div><a class="button button-lilac" href="https://github.com/jasonwang224" target="_blank" rel="noopener noreferrer">Find me on GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></section>
   </main>
-  <footer class="footer"><a class="identity" href="#top"><span class="monogram" aria-hidden="true">j<span>.</span></span><span>Jason Wang</span></a><p>Made with curiosity. <span>© <span id="year">2026</span> Jason Wang</span></p><a href="#top" class="back-top">Back to top</a></footer>
-</div>
+  <footer class="wrap" id="elsewhere">
+    <span><img src="./assets/favicon.svg?v=cat" width="30" height="25" alt="">© <span id="year">2026</span> Jason Wang</span>
+    <a href="#top">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
 </body>
 </html>
-

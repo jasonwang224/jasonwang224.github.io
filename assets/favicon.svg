@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#19243b"/><text x="23" y="45" font-size="46" font-weight="700" font-family="Arial,sans-serif" fill="#eef1f5">j</text><circle cx="46" cy="43" r="5" fill="#ec582d"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 24" shape-rendering="crispEdges">
+  <path fill="#162335" d="M4 1h2v2h2v2h6V3h2V1h2v2h1v5h1v4h-1v2h1v3h3v-1h1v-4h2v-1h2v6h-1v2h-2v2h-5v2H3v-2H2v-4h1v-3H2v-2H1V8h1V3h2z"/>
+  <path fill="#fffdf5" d="M4 4h1v1h1v1h2v1h6V6h2V5h1v4h1v3h-1v2h-2v1H6v-1H4v-2H3V9h1zm1 12h11v-1h1v3h1v3h-4v-2h-1v2H9v-2H8v2H4v-3h1z"/>
+  <path fill="#d6dee6" d="M5 13h2v1h8v-1h2v1h-2v1H6v-1H5zm10 3h2v2h1v3h-2v-3h-1zm5 3h4v-1h2v-5h1v4h-1v2h-2v1h-4z"/>
+  <path fill="#142238" d="M6 9h2v3H6zm7 0h2v3h-2zm-3 2h1v1h-1z"/>
+  <path fill="#ff957c" d="M4 12h2v1H4zm11 0h2v1h-2z"/>
+  <path fill="#f77934" d="M5 15h11v2H5zm11 1h3v2h-3z"/>
+  <path fill="#fdc651" d="M10 16h2v2h-2z"/>
+</svg>

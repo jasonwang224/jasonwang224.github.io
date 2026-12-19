@@ -1,19 +1,20 @@
 # Jason Wang’s homepage
 
-A static personal profile and project portfolio at https://hijasonwang.com/.
+[The portfolio](https://hijasonwang.com/) is a static site served by GitHub Pages from the root of `main`. There is no build step. The root `CNAME` sets the account’s domain.
 
-- Edit `index.html` for the profile, project descriptions, and links.
-- Edit `style.css` for the visual design and responsive layout.
-- `site.js` provides a small pointer-responsive artwork interaction and the footer year.
-- `assets/emberwild.jpg` is an actual screenshot of Emberwild.
-- `assets/curiosity-loop.png` is custom generated artwork for this homepage.
+## Editing the homepage
 
-GitHub Pages publishes the `main` branch from `/`. The account website owns the custom domain. The separate `jasonwang224/emberwild` project publishes the game at `/emberwild/`; it must not have a separate custom domain set.
+- `index.html` contains the introduction, project articles, links, and About section.
+- `style.css` lays out the page, switches between portrait and wide illustrations, and respects reduced motion.
+- `site.js` runs the navigation, gallery views, theme switch, lake reflections, and optional Web Audio ambience. Theme and layout preferences stay in the visitor’s browser. Audio always starts off.
+- `assets/` contains the lake and desk illustrations, the Emberwild cover based on its game sprites, a view of The Starry Night, Nudge artwork, and a render of the sink cover. DM Sans and Newsreader are served locally with their licenses in `assets/fonts/`.
 
-## Add a project
+To add a project, copy one of the existing `article` elements, assign unique IDs, and update the link, preview, accessible name, description, and notes. Both views use the same articles.
 
-Create another project repository and enable GitHub Pages. Its repository name becomes its path under the account’s domain. Add a project feature to this homepage. Use links like `/project-name/`, and make the project’s asset paths relative to its own directory.
+## Project routes
+
+[Emberwild](https://hijasonwang.com/emberwild/), [Nudge](https://hijasonwang.com/nudge-ios/), and [Sink Guard Studio](https://hijasonwang.com/sink-guard-studio/) publish from their own project repositories. [The Starry Night](https://hijasonwang.com/starry-night/) lives in the `starry-night/` directory here and has its own styles, scripts, and assets.
 
 ## Local preview
 
-Serve this directory with any static web server. The `/emberwild/` link requires the game to be served under that path or a production deployment.
+Serve this directory with any static HTTP server. Links to the three separate project repositories require those sites to be mounted under the corresponding paths or tested on the live domain.
