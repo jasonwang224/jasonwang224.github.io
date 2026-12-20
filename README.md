@@ -11,6 +11,12 @@
 
 To add a project, copy one of the existing `article` elements, assign unique IDs, and update the link, preview, accessible name, description, and notes. Both views use the same articles.
 
+## The Far Shore
+
+The speaker plays an original piece in 6/8 with a 96-second loop. The two arrangements in `assets/shore-day.mp3` and `assets/shore-night.mp3` share a tempo map. Switching scenes crossfades at the same point in the music. Each recording loads on demand while sound is on.
+
+The score uses [Versilian Studios Chamber Orchestra 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) instrument samples (CC0) with synthesized lake, breeze, bird and cricket sounds.
+
 ## Project routes
 
 [Emberwild](https://hijasonwang.com/emberwild/), [Nudge](https://hijasonwang.com/nudge-ios/), and [Sink Guard Studio](https://hijasonwang.com/sink-guard-studio/) publish from their own project repositories. [The Starry Night](https://hijasonwang.com/starry-night/) lives in the `starry-night/` directory here and has its own styles, scripts, and assets.

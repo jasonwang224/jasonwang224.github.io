@@ -29,6 +29,7 @@ theme.addEventListener('pointerenter', () => night.classList.add('ready'), { onc
 theme.addEventListener('click', () => {
   setNight(page.dataset.theme !== 'night');
   remember('jason-theme', page.dataset.theme);
+  player?.switchTo(page.dataset.theme);
 });
 
 // Place each glint on the lake in the coordinates of the full panorama.
@@ -81,87 +82,102 @@ document.addEventListener('keydown', event => {
 });
 narrow.addEventListener('change', () => toggleMenu(false));
 
-// Sound is opt-in. Synthesize soft wind, a sparse melody, and distant birds locally.
-function makeAmbience() {
+// The Far Shore — two performances with a shared 96-second tempo map.
+// Only a click on the speaker creates a context or requests audio.
+let player;
+function createPlayer() {
   const context = new AudioContext();
   const master = context.createGain();
-  master.gain.value = 0;
+  master.gain.value = .56;
   master.connect(context.destination);
-  const wind = context.createBufferSource();
-  wind.buffer = context.createBuffer(1, context.sampleRate * 7, context.sampleRate);
-  const samples = wind.buffer.getChannelData(0);
-  for (let i = 0; i < samples.length; ++i) samples[i] = Math.random() * 2 - 1;
-  wind.loop = true;
-  const filter = context.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 430;
-  const breeze = context.createOscillator();
-  breeze.frequency.value = .085;
-  const variation = context.createGain();
-  variation.gain.value = 115;
-  breeze.connect(variation).connect(filter.frequency);
-  breeze.start();
-  const level = context.createGain();
-  level.gain.value = .13;
-  wind.connect(filter).connect(level).connect(master);
-  wind.start();
+  let current, firstBeat, request;
 
-  function tone(from, to, time, length, volume) {
-    const wave = context.createOscillator();
-    const envelope = context.createGain();
-    wave.frequency.setValueAtTime(from, time);
-    wave.frequency.exponentialRampToValueAtTime(to, time + length);
-    envelope.gain.setValueAtTime(0, time);
-    envelope.gain.linearRampToValueAtTime(volume, time + Math.min(length / 4, .09));
-    envelope.gain.exponentialRampToValueAtTime(.0001, time + length);
-    wave.connect(envelope).connect(master);
-    wave.start(time);
-    wave.stop(time + length);
-  }
-
-  const chords = [[196,293.66,493.88],[146.83,220,369.99],[164.81,246.94,392],[130.81,196,329.63]];
-  let index = 0;
-  let timer;
-  let stopped = false;
-  function play() {
-    if (stopped || document.hidden) return;
-    const time = context.currentTime + .06;
-    const chord = chords[index++ % chords.length];
-    chord.forEach((pitch, i) => tone(pitch, pitch, time + .45 * i, 5.7, .037 - i * .006));
-    if (index % 2 === 1) tone(chord[1]*2, chord[1]*2, time + 2.8, 3.5, .019);
-    if (page.dataset.theme !== 'night' && index % 3 === 1) {
-      tone(1580, 2490, time + 1.7, .19, .009);
-      tone(2150, 1790, time + 1.94, .16, .007);
-    }
-    timer = setTimeout(play, 5600);
-  }
   function visibility() {
-    clearTimeout(timer);
     if (document.hidden) context.suspend();
-    else { context.resume(); play(); }
+    else context.resume().catch(failed);
   }
-  document.addEventListener('visibilitychange', visibility);
-  context.resume();
-  master.gain.setTargetAtTime(.8, context.currentTime, .28);
-  play();
-  return () => {
-    stopped = true;
+
+  function failed() {
+    if (player?.stop !== stop) return;
+    mute();
+    sound.title = 'Music unavailable. Click to retry';
+  }
+
+  async function switchTo(scene) {
+    request?.abort();
+    sound.removeAttribute('aria-busy');
+    sound.title = 'Mute The Far Shore';
+    if (current?.scene === scene) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    request = controller;
+    sound.setAttribute('aria-busy', 'true');
+    sound.title = 'Loading The Far Shore…';
+    try {
+      const response = await fetch('./assets/shore-' + scene + '.mp3', { signal });
+      if (!response.ok) throw new Error('Music unavailable');
+      const buffer = await context.decodeAudioData(await response.arrayBuffer());
+      if (signal.aborted) return;
+
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      source.buffer = buffer;
+      source.loop = true;
+      source.loopEnd = Math.min(96, buffer.duration);
+      source.connect(gain).connect(master);
+      const start = context.currentTime + .03;
+      firstBeat ??= start;
+      // Enter the new performance at the same beat, even after a slow download.
+      source.start(start, (start - firstBeat) % source.loopEnd);
+      gain.gain.value = 0;
+      gain.gain.setTargetAtTime(1, start, current ? .36 : .09);
+      if (current) {
+        current.gain.gain.setTargetAtTime(0, start, .36);
+        current.source.stop(start + 2.2);
+      }
+      current = { scene, source, gain };
+      sound.title = 'Mute The Far Shore';
+    } catch {
+      if (signal.aborted) return;
+      if (!current) failed();
+      else sound.title = 'Mute The Far Shore';
+    } finally {
+      if (!signal.aborted) sound.removeAttribute('aria-busy');
+    }
+  }
+
+  function stop() {
+    request?.abort();
     document.removeEventListener('visibilitychange', visibility);
-    clearTimeout(timer);
     master.gain.setTargetAtTime(0, context.currentTime, .045);
-    setTimeout(() => context.close(), 270);
-  };
+    setTimeout(() => context.close(), 290);
+  }
+
+  document.addEventListener('visibilitychange', visibility);
+  context.resume().catch(failed);
+  return { switchTo, stop };
 }
 
-let stopSound;
-function setSound(enabled) {
-  stopSound?.();
-  stopSound = enabled ? makeAmbience() : null;
-  sound.setAttribute('aria-pressed', String(enabled));
-  sound.title = enabled ? 'Mute ambient sound' : 'Play ambient sound';
+function mute() {
+  player?.stop();
+  player = null;
+  sound.removeAttribute('aria-busy');
+  sound.setAttribute('aria-pressed', 'false');
+  sound.title = 'Play The Far Shore';
 }
+
 if (window.AudioContext) {
   sound.hidden = false;
-  sound.addEventListener('click', () => setSound(!stopSound));
-  window.addEventListener('pagehide', () => setSound(false));
+  sound.addEventListener('click', () => {
+    if (player) return mute();
+    try {
+      player = createPlayer();
+      sound.setAttribute('aria-pressed', 'true');
+      player.switchTo(page.dataset.theme);
+    } catch {
+      mute();
+      sound.title = 'Music unavailable. Click to retry';
+    }
+  });
+  window.addEventListener('pagehide', mute);
 }

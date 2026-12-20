@@ -155,6 +155,8 @@ nav a::before, .more::before, footer a::before {
 }
 .tool:hover { transform: translateY(-2px); background-color: var(--paper) }
 .tool:active { transform: scale(.95) }
+.sound[aria-busy="true"] svg { animation: listening .7s ease-in-out infinite alternate }
+@keyframes listening { to { opacity: .35 } }
 .tool:is([aria-pressed=false], [aria-expanded=false]) .on,
 .tool:is([aria-pressed=true], [aria-expanded=true]) .off { display: none }
 
