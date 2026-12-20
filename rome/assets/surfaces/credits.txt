@@ -1,0 +1,26 @@
+CC0 materials and skies from Poly Haven. Built from photographic albedo, normal, ambient occlusion and roughness maps.
+
+https://polyhaven.com/a/sandstone_blocks_05
+https://polyhaven.com/a/white_sandstone_blocks_02
+https://polyhaven.com/a/marble_rock_01
+https://polyhaven.com/a/large_sandstone_blocks_01
+https://polyhaven.com/a/medieval_red_brick
+https://polyhaven.com/a/rough_block_wall
+https://polyhaven.com/a/cobblestone_square
+https://polyhaven.com/a/monastery_stone_floor
+https://polyhaven.com/a/gravel_road
+https://polyhaven.com/a/grass_ground
+https://polyhaven.com/a/clay_roof_tiles_02
+https://polyhaven.com/a/plastered_wall
+https://polyhaven.com/a/weathered_planks
+https://polyhaven.com/a/asphalt_02
+https://polyhaven.com/a/pine_bark
+https://polyhaven.com/a/rustig_koppie_puresky
+https://polyhaven.com/a/evening_road_01_puresky
+https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky
+https://polyhaven.com/a/pine_tree_01
+https://polyhaven.com/a/sandstone_cracks
+https://polyhaven.com/a/rock_surface
+https://polyhaven.com/a/seaworn_stone_tiles
+
+The travertine, marble and basalt finishes combine these maps with custom weathering, pores, surface normals and roughness.

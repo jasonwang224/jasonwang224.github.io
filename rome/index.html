@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>roma — The Colosseum Valley</title>
+<meta name="description" content="Explore the Colosseum valley in 3D. Walk the Via Sacra or fly above the ancient landmarks of Rome.">
+<meta name="theme-color" content="#211f1b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23211f1b'/%3E%3Cpath d='M6 26V15a10 10 0 0 1 20 0v11h-4V15a6 6 0 0 0-12 0v11Z' fill='%23fffaf0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<main id="scene" aria-label="Interactive 3D model of the Colosseum valley" tabindex="0"></main>
+<div id="veil"></div>
+<div id="loading" role="status"><strong>Arriving in Rome</strong><span>Preparing the Colosseum valley…</span></div>
+<div id="hud">
+  <div id="labels" aria-hidden="true"></div>
+  <header>
+    <a class="brand" href="./" aria-label="Roma home">
+      <svg aria-hidden="true" viewBox="0 0 40 36" fill-rule="evenodd">
+        <path d="M2 31V18a18 15 0 0 1 36 0v13h-4V18a14 12 0 0 0-28 0v13ZM9 31V18a11 9 0 0 1 22 0v13h-4V18a7 6 0 0 0-14 0v13Z"/>
+        <path d="M0 19h15v2H0zm25 0h15v2H25zM0 30h15v2H0zm25 0h15v2H25z"/>
+      </svg>roma
+    </a>
+    <div class="picker">
+      <button id="places" aria-controls="landmarks" aria-expanded="false">Places <svg aria-hidden="true" viewBox="0 0 24 24" class="chev"><path d="m7 10 5 5 5-5"/></svg></button>
+      <nav id="landmarks" class="sheet" aria-label="Visit a landmark" hidden></nav>
+    </div>
+    <button id="tour" title="Play tour"><svg aria-hidden="true" viewBox="0 0 24 24" class="off"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.87l13 8a1 1 0 0 1 0 1.74l-13 8A1 1 0 0 1 6 20Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="on"><path stroke-width="4" d="M7 6v12m10-12v12"/></svg><span>Play tour</span></button>
+    <button id="more" aria-label="View controls" aria-controls="tools" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path stroke-width="3.5" d="M5 12h.01m7 0h.01m7 0h.01"/></svg></button>
+    <div id="tools">
+      <button id="sound" title="Toggle sound" aria-label="Toggle sound"><svg aria-hidden="true" viewBox="0 0 24 24" class="off"><path d="M3 9h4l5-5v16l-5-5H3Zm13 1 5 5m0-5-5 5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="on"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+      <div class="picker">
+        <button id="light" aria-label="Lighting" title="Lighting" aria-controls="light-menu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="chev"><path d="m7 10 5 5 5-5"/></svg></button>
+        <div id="light-menu" class="sheet" hidden>
+          <button data-light="morning"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Morning</button>
+          <button data-light="golden" class="active"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M2 17h20M6 21h12M7 14a5 5 0 0 1 10 0M3 14h1m16 0h1M12 4v2M5 7l1 1m13-1-1 1"/></svg>Golden hour</button>
+          <button data-light="blue"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14ZM17 3v5m-2.5-2.5h5"/></svg>Blue hour</button>
+        </div>
+      </div>
+      <button id="graphics" type="button" aria-label="Graphics quality" aria-controls="graphics-menu" aria-expanded="false" title="Graphics quality">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg><span id="graphics-name">Auto</span>
+      </button>
+      <section id="graphics-menu" class="sheet" aria-label="Graphics quality" hidden>
+        <div class="graphics-heading"><strong>Graphics</strong><span id="graphics-status"></span></div>
+        <button data-graphics="auto"><span>Auto<small>Adjust detail as you explore</small></span></button>
+        <button data-graphics="ultra"><span>Ultra<small>Finest detail and full shadows</small></span></button>
+        <button data-graphics="balanced"><span>Balanced<small>Softer shadows and simpler foliage</small></span></button>
+        <button data-graphics="lite"><span>Lite<small>Lower resolution and less distant detail</small></span></button>
+      </section>
+      <button id="reset" title="Reset view" aria-label="Reset view"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M3 4v6h6M3 10a9 9 0 1 1 1.6 7"/></svg></button>
+      <button id="help" title="Controls and sources" aria-label="Controls and sources"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1-2 2.5M12 17v.15"/></svg></button>
+      <button id="hide" title="Hide controls" aria-label="Hide controls"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M3 3l18 18M5.5 7.5Q3 9 2 12q6 10 14 6m3-2q2-2 3-4Q17 4 10 6M10 10a3 3 0 0 0 4 4"/></svg></button>
+      <button id="fullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg aria-hidden="true" viewBox="0 0 24 24" class="off"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="on"><path d="M9 4v5H3m12-5v5h6M3 15h6v5m6 0v-5h6"/></svg></button>
+    </div>
+  </header>
+  <section class="location" aria-live="polite">
+    <h1 id="location-title">Colosseum</h1>
+    <button id="details" title="About this place" aria-label="About this place"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.25"/></svg></button>
+  </section>
+  <div class="modes" role="group" aria-label="Exploration mode">
+    <button id="cycles" class="active" title="Explore in 360° with Blender Cycles"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m14.3 8 5.4 9.4M9.7 8h11M7.4 12l5.7-9.8M9.7 16 4.3 6.6m10 9.4H3.4m13.2-4-5.7 9.9"/></svg>Cycles</button>
+    <button id="walk"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><circle cx="14" cy="4" r="1.6"/><path d="m6 13 1-4 5-2 3 5 4 1M12 7l-2 7 5 3 1 5M9 16l-1 3-4 2"/></svg>Walk</button>
+    <button id="aerial"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="m2 9 10-5 10 5-10 5ZM2 13l10 5 10-5M2 17l10 5 10-5"/></svg>Aerial</button>
+  </div>
+  <nav id="views" aria-label="Cycles panoramas">
+    <button id="prev" aria-label="Previous panorama" title="Previous panorama"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+    <div class="view-name" aria-live="polite"><strong id="view-title">Piazza del Colosseo</strong><span id="view-tip">Drag to look · WASD to walk</span></div>
+    <button id="next" aria-label="Next panorama" title="Next panorama"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+  </nav>
+  <button id="develop" hidden title="Toggle Cycles rendering when you stop"><i></i><span>Cycles on</span></button>
+  <button id="print-frame" title="Render a high-resolution still with 160 samples" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Render still</span></button>
+  <a id="save-frame" hidden download="Roma.jpg">Save still ↓</a>
+  <div id="hint">
+    <span id="drag-hint"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M9 12V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-12 5l-6-7q-1-3 2-2l4 4Z"/></svg>Drag to look</span>
+    <span id="scroll-hint"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>Scroll to move</span>
+    <span id="key-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Roam</span>
+  </div>
+  <div id="map-wrap">
+    <canvas id="map" width="800" height="800" tabindex="0" aria-label="Expand map" role="button"></canvas>
+    <button id="close-map" title="Close map" aria-label="Close map"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <div id="progress" hidden role="status">Loading panorama…</div>
+  <div id="stick" aria-hidden="true"><span></span></div>
+</div>
+<button id="show" title="Show controls" aria-label="Show controls"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<div class="credit">Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
+<dialog id="info"><button id="close-info" title="Close dialog" aria-label="Close dialog"><svg aria-hidden="true" viewBox="0 0 24 24" class=""><path d="m6 6 12 12M6 18 18 6"/></svg></button><div id="info-content"></div></dialog>
+<div id="notice" role="status"></div>
+<script src="./hud.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+Adapted relief textures for the Rome walk
+All photographs were cropped, rectified, recolored and contrast-adjusted.
+The carved scenes are approximations. Motifs repeat in some positions.
+
+Arch of Titus
+quadriga.webp — Jhutzler, TitusNorthDetail.jpg
+https://commons.wikimedia.org/wiki/File:TitusNorthDetail.jpg
+Photo and adapted texture licensed CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+spoils.webp — Steerpike, Arch of Titus Menorah 22.jpg (Beth Hatefutsoth museum replica)
+https://commons.wikimedia.org/wiki/File:Arch_of_Titus_Menorah_22.jpg
+CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+
+Arch of Constantine
+battle.webp — Wilson Delgado, Constarch d4.jpg, public domain
+https://commons.wikimedia.org/wiki/File:Constarch_d4.jpg
+sol.webp — Jebulon, Detail Constantine's Arch Round relief Rome 1.jpg
+https://commons.wikimedia.org/wiki/File:Detail_Constantine%27s_Arch_Round_relief_Rome_1.jpg
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+Additional textures for the architectural study
+Each adapted texture retains its source license. Images were cropped,
+perspective-corrected, normalized for lighting, tinted, and packed into
+texture sheets. Some details recur, including pedestal victories, end-wall
+panels, and carved capitals. The sculpture geometry is interpretive.
+
+north.webp — Wilfredor, Arch of Constantine (Rome) 4.jpg
+https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_4.jpg
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+south.webp — NikonZ7II (Paris Orlando), Arch of Constantine (Rome) - South side, from Via triumphalis.jpg
+https://commons.wikimedia.org/wiki/File:Arch_of_Constantine_(Rome)_-_South_side,_from_Via_triumphalis.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+plinths.webp — CristianChirita, Constantine Arch Roman Trophy IMG 6576.jpg
+https://commons.wikimedia.org/wiki/File:Constantine_Arch_Roman_Trophy_IMG_6576.jpg
+CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+
+procession.webp — Cassius Ahenobarbus, Arc titus frise face est.jpg
+https://commons.wikimedia.org/wiki/File:Arc_titus_frise_face_est.jpg
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
