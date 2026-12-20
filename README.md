@@ -19,7 +19,7 @@ The score uses [Versilian Studios Chamber Orchestra 2 Community Edition](https:/
 
 ## Project routes
 
-[Emberwild](https://hijasonwang.com/emberwild/), [Nudge](https://hijasonwang.com/nudge-ios/), and [Sink Guard Studio](https://hijasonwang.com/sink-guard-studio/) publish from their own project repositories. [The Starry Night](https://hijasonwang.com/starry-night/) lives in the `starry-night/` directory here and has its own styles, scripts, and assets.
+[Emberwild](https://hijasonwang.com/emberwild/), [Nudge](https://hijasonwang.com/nudge-ios/), and [Sink Guard Studio](https://hijasonwang.com/sink-guard-studio/) publish from their own project repositories. [Roma](https://hijasonwang.com/rome/) and [The Starry Night](https://hijasonwang.com/starry-night/) live here in `rome/` and `starry-night/`. The homepage uses WebP previews of Roma’s Piazza del Colosseo and Piazza at dusk panoramas.
 
 ## Local preview
 

@@ -279,6 +279,19 @@ h2 { font-size: clamp(46px, 4.2vw, 76px) }
   object-fit: cover;
   transition: transform .75s cubic-bezier(.2,.65,.22,1);
 }
+.rome-art { background: #26354b }
+.rome-art > img { transition-property: transform, opacity }
+.rome-art .dusk { position: absolute; inset: 0; opacity: 0 }
+[data-theme="night"] .rome-art .dusk { opacity: 1 }
+/* Give Roma the first row while the gallery has an odd number of projects. */
+@media (min-width: 761px) {
+  .projects:not(.list) > #rome:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    .art { aspect-ratio: 2.55 }
+    .description { max-width: 82ch }
+    .notes { max-width: 68ch }
+  }
+}
 .starry-night-art { background: #173050 }
 .starry-night-art img { object-position: 50% 19%; transform: scale(1.1) }
 .nudge-art {

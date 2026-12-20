@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#a4d8ff">
   <title>Jason Wang — Games, apps &amp; interactive art</title>
-  <meta name="description" content="Hi, I’m Jason. Play Emberwild, step into The Starry Night, meet Nudge, or explore a 3D design for my sink.">
+  <meta name="description" content="Hi, I’m Jason. Explore Rome in 3D, play Emberwild, step into The Starry Night, meet Nudge, or see the cover I designed for my sink.">
   <link rel="canonical" href="https://hijasonwang.com/">
   <meta property="og:title" content="Jason Wang — Games, apps &amp; interactive art">
   <meta property="og:description" content="A collection of games, apps, and little worlds you can step into.">
@@ -25,7 +25,7 @@
       }
     } catch {}
   </script>
-  <link rel="stylesheet" href="./style.css?v=shore1">
+  <link rel="stylesheet" href="./style.css?v=roma1">
   <script defer src="./site.js?v=shore1"></script>
 </head>
 <body>
@@ -86,6 +86,27 @@
         </div>
       </div>
       <div class="projects">
+        <article class="project" id="rome" aria-labelledby="rome-heading">
+          <a class="showcase" href="/rome/" aria-label="Explore Roma, a 3D tour of the Colosseum Valley">
+            <div class="art rome-art">
+              <img src="./assets/roma-day.webp" width="2048" height="864" loading="lazy" decoding="async" alt="The Colosseum framed by umbrella pines in Rome’s Piazza del Colosseo.">
+              <img class="dusk" src="./assets/roma-night.webp" width="2048" height="864" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="caption">
+              <h3 id="rome-heading">Roma <svg aria-hidden="true"><use href="#out"/></svg></h3>
+              <p class="category">Interactive 3D tour</p>
+            </div>
+          </a>
+          <p class="description">Walk the Via Sacra, step under the Colosseum’s arches, or fly over Rome’s ancient landmarks.</p>
+          <details>
+            <summary>Project notes <svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <div class="notes">
+              <p>I paired 14 panoramas rendered in Blender Cycles with a 3D model of the valley. Drag to look around the piazza, then choose Walk to step into the scene.</p>
+              <p>Choose Play tour for a 100-second trip past all five landmarks. Pause at the Arch of Titus to explore on foot, or switch to Aerial for a view from above.</p>
+              <a class="more" href="/rome/">Visit the Colosseum Valley <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+          </details>
+        </article>
         <article class="project" id="emberwild" aria-labelledby="emberwild-heading">
           <a class="showcase" href="/emberwild/" aria-label="Play Emberwild">
             <div class="art emberwild-art">
